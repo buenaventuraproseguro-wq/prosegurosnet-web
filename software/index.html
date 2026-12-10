@@ -123,7 +123,6 @@ footer{font-size:12px;padding:10px 0}
 </style></head><body>
 <header><div class="w">
  <a class="logo" href="#"><img src="escudo.png" alt="">ProsNet</a>
- <div class="sw" aria-label="Elegir tipo de cliente"><a href="/" title="Servicio para independientes">Persona<span class="x"> · independientes</span></a><a class="on" href="/software/" aria-current="page" title="Software ProsNet para empresas">Empresa<span class="x"> · software ProsNet</span></a></div>
  </div></header>
 <main><div class="w" style="display:flex;flex-direction:column;gap:inherit">
  <div class="hero">
@@ -133,7 +132,7 @@ footer{font-size:12px;padding:10px 0}
    <p>Soluciones tecnológicas para que su empresa sea más fácil de llevar.</p>
    <div class="cotice"><h2>Cotice aquí</h2><div class="ops">
     <div class="op"><button class="btn grande" type="button" data-form="empresa">Empresa</button><span>Software ProsNet para tu empresa</span></div>
-    <div class="op"><button class="btn grande alt" type="button" data-form="persona">Persona</button><span>Seguridad social para independientes</span></div></div></div>
+    <div class="op"><button class="btn grande alt" type="button" data-form="persona">Persona</button><span>Salud y seguridad social para personas</span></div></div></div>
   </div>
  </div>
  <div>
@@ -186,7 +185,7 @@ function $(i){return document.getElementById(i)}
 var MODO='empresa';
 function sucio(){return ['n','e','t','c','k','m','g','ci'].some(function(i){return $(i).value.trim()!==''})||!!document.querySelector('#f input[name=mod]:checked,#f input[name=ss]:checked')}
 function abrir(tipo){F.reset();msg.textContent='';msg.className='msg';conf.style.display='none';$('botones').style.display='flex';$('enviar').disabled=false;
- MODO=tipo==='persona'?'persona':'empresa';document.querySelector('.caja').classList.toggle('per',MODO==='persona');$('mt').textContent=MODO==='persona'?'Cotización para independientes':'Cotización para empresas';M.classList.add('on');document.body.style.overflow='hidden';M.scrollTop=0;setTimeout(function(){$('n').focus()},50)}
+ MODO=tipo==='persona'?'persona':'empresa';document.querySelector('.caja').classList.toggle('per',MODO==='persona');$('mt').textContent=MODO==='persona'?'Cotización para personas':'Cotización para empresas';M.classList.add('on');document.body.style.overflow='hidden';M.scrollTop=0;setTimeout(function(){$('n').focus()},50)}
 function cerrar(){M.classList.remove('on');document.body.style.overflow=''}
 document.querySelectorAll('[data-form]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();abrir(b.getAttribute('data-form'))})});
 $('cerrar').onclick=function(){if(sucio()){conf.style.display='block';$('botones').style.display='none'}else cerrar()};
