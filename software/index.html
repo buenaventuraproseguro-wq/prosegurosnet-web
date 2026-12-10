@@ -95,7 +95,7 @@ h1{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.5px}
 .conf3 div{background:none;border:0;border-left:1px solid rgba(255,255,255,.15);border-radius:0;text-align:center;font-size:12.5px;padding:2px 12px;color:#9fb6d9}
 .conf3 div:first-child{border-left:0}
 .conf3 b{font-size:13.5px;color:#fff}
-header .w{height:56px}.logo{font-size:19px}.logo img{width:30px;height:30px}
+header .w{height:56px;display:flex;align-items:center;justify-content:space-between}.ing{font-weight:700;font-size:15px;color:#fff;border:2px solid rgba(255,255,255,.7);border-radius:10px;padding:7px 18px}.logo{font-size:19px}.logo img{width:30px;height:30px}
 .acc2 .btn{padding:7px 16px;font-size:14px}
 .sw{font-size:13px}.sw a{padding:6px 14px}
 footer{font-size:12px;padding:10px 0}
@@ -123,6 +123,7 @@ footer{font-size:12px;padding:10px 0}
 </style></head><body>
 <header><div class="w">
  <a class="logo" href="#"><img src="escudo.png" alt="">ProsNet</a>
+ <a class="ing" href="https://app.prosnet.co/?entrar=1">Ingresar</a>
  </div></header>
 <main><div class="w" style="display:flex;flex-direction:column;gap:inherit">
  <div class="hero">
@@ -132,7 +133,7 @@ footer{font-size:12px;padding:10px 0}
    <p>Soluciones tecnológicas para que su empresa sea más fácil de llevar.</p>
    <div class="cotice"><h2>Cotice aquí</h2><div class="ops">
     <div class="op"><button class="btn grande" type="button" data-form="empresa">Empresa</button><span>Software ProsNet para tu empresa</span></div>
-    <div class="op"><button class="btn grande alt" type="button" data-form="persona">Persona</button><span>Salud y seguridad social para personas</span></div></div></div>
+    <div class="op"><button class="btn grande alt" type="button" data-form="persona">Persona</button><span>Salud, ARL y pensión completo</span></div></div></div>
   </div>
  </div>
  <div>
@@ -166,8 +167,7 @@ footer{font-size:12px;padding:10px 0}
   <div class="sw-p">
    <label for="g">Ingreso mensual aproximado</label><input id="g" name="g" inputmode="numeric" maxlength="14" placeholder="Ej.: 1.800.000">
    <label for="ci">Ciudad</label><input id="ci" name="ci" maxlength="60" autocomplete="address-level2">
-   <label>¿Qué necesitas?</label>
-   <div class="mods"><label><input type="checkbox" name="ss" value="EPS (salud)"> EPS (salud)</label><label><input type="checkbox" name="ss" value="Pensión"> Pensión</label><label><input type="checkbox" name="ss" value="ARL"> ARL</label><label><input type="checkbox" name="ss" value="Caja de compensación"> Caja de compensación</label></div>
+   <p class="s"><b>Paquete completo:</b> salud + ARL + pensión.</p>
   </div>
   <label for="m">Mensaje</label><textarea id="m" name="m" maxlength="1000"></textarea>
   <div class="trampa" aria-hidden="true"><input id="x" name="x" tabindex="-1" autocomplete="off"></div>
@@ -183,7 +183,7 @@ var URL='https://inanlmheopyxookejcir.supabase.co/rest/v1/rpc/registrar_contacto
 var M=document.getElementById('modal'),F=document.getElementById('f'),msg=document.getElementById('msg'),conf=document.getElementById('conf');
 function $(i){return document.getElementById(i)}
 var MODO='empresa';
-function sucio(){return ['n','e','t','c','k','m','g','ci'].some(function(i){return $(i).value.trim()!==''})||!!document.querySelector('#f input[name=mod]:checked,#f input[name=ss]:checked')}
+function sucio(){return ['n','e','t','c','k','m','g','ci'].some(function(i){return $(i).value.trim()!==''})||!!document.querySelector('#f input[name=mod]:checked')}
 function abrir(tipo){F.reset();msg.textContent='';msg.className='msg';conf.style.display='none';$('botones').style.display='flex';$('enviar').disabled=false;
  MODO=tipo==='persona'?'persona':'empresa';document.querySelector('.caja').classList.toggle('per',MODO==='persona');$('mt').textContent=MODO==='persona'?'Cotización para personas':'Cotización para empresas';M.classList.add('on');document.body.style.overflow='hidden';M.scrollTop=0;setTimeout(function(){$('n').focus()},50)}
 function cerrar(){M.classList.remove('on');document.body.style.overflow=''}
@@ -200,7 +200,7 @@ F.addEventListener('submit',function(ev){ev.preventDefault();msg.className='msg 
  $('enviar').disabled=true;msg.className='msg';msg.textContent='Enviando…';
  fetch(URL,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({
   p_nombre:$('n').value,p_empresa:MODO==='persona'?'':$('e').value,p_telefono:tel,p_correo:$('c').value,p_num_empleados:MODO==='persona'?'':$('k').value,p_mensaje:(function(){var q=function(n){return [].slice.call(document.querySelectorAll('#f input[name='+n+']:checked')).map(function(x){return x.value})},t;
-  if(MODO==='persona'){var s=q('ss');t='Tipo: Persona (independiente). '+(s.length?'Necesita: '+s.join(', ')+'. ':'')+($('g').value.trim()?'Ingreso mensual: $'+$('g').value.trim()+'. ':'')+($('ci').value.trim()?'Ciudad: '+$('ci').value.trim()+'. ':'')}
+  if(MODO==='persona'){t='Tipo: Persona (independiente). Paquete completo: salud + ARL + pensión. '+($('g').value.trim()?'Ingreso mensual: $'+$('g').value.trim()+'. ':'')+($('ci').value.trim()?'Ciudad: '+$('ci').value.trim()+'. ':'')}
   else{var a=q('mod');t='Tipo: Empresa. '+(a.length?'Módulos de interés: '+a.join(', ')+'. ':'')}
   return t+$('m').value})(),p_acepta:true,p_trampa:$('x').value})})
  .then(function(r){if(!r.ok)throw 0;msg.className='msg o';msg.innerHTML='✅ ¡Listo! Recibimos tu solicitud y te enviaremos tu cotización pronto.';$('botones').innerHTML='<button type="button" class="btn" id="ok">Cerrar</button>';$('ok').onclick=cerrar})
