@@ -57,6 +57,7 @@ a{color:#B3121F}a:hover{color:#8A0E18}
 .p3-logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;font-size:26px;color:#111 !important}
 .p3-switch{display:inline-flex;border:2px solid #111;border-radius:999px;overflow:hidden;font-size:14px;font-weight:700;background:#fff}
 .p3-switch a{padding:8px 18px;color:#111 !important;text-decoration:none}
+@media(max-width:700px){.p3-switch .x{display:none}}
 .p3-switch a.on{background:#111;color:#fff !important}
 .p3-switch a:not(.on):hover{background:#C8102E;color:#fff !important}
 .p3-nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:15px}
@@ -221,7 +222,7 @@ a{color:#B3121F}a:hover{color:#8A0E18}
         </svg>
         <span>PRO<span style="color: #C8102E">SEGUROS</span>NET</span>
       </a>
-      <div class="p3-switch" role="navigation" aria-label="Elegir tipo de cliente"><a href="/" class="on" aria-current="page">Persona</a><a href="/software/">Empresa</a></div>
+      <div class="p3-switch" role="navigation" aria-label="Elegir tipo de cliente"><a href="/" class="on" aria-current="page" title="Servicio para independientes">Persona<span class="x"> · independientes</span></a><a href="/software/" title="Software ProsNet para empresas">Empresa<span class="x"> · software ProsNet</span></a></div>
       <nav class="p3-nav">
         <a href="#servicios">Servicios</a>
         <a href="#cotizar">Cotizar</a>
