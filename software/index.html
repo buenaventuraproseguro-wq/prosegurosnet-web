@@ -12,7 +12,7 @@ header{position:sticky;top:0;background:rgba(11,42,91,.96);border-bottom:1px sol
 header .w{display:flex;align-items:center;justify-content:space-between;height:72px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
 .logo img{width:40px;height:40px}
-nav{display:flex;gap:6px}
+nav{display:flex;gap:6px;margin-left:28px;margin-right:auto}
 nav a{padding:8px 16px;border-radius:8px;font-weight:600;color:var(--txt)}
 nav a:hover{background:var(--azul2);color:#fff}
 .btn{display:inline-block;background:var(--naranja);color:#fff;font-weight:700;padding:12px 26px;border-radius:10px}
@@ -91,10 +91,20 @@ h2{font-size:30px}.sub{font-size:16px;margin:8px auto 24px}
 .pasos{gap:12px}
 .fin{padding:44px 0}
 @media(max-width:860px){.planes{grid-template-columns:1fr 1fr}.hero{padding:28px 0}}
+.tabla{max-width:520px;margin:0 auto;background:#fff;color:#16243d;border-radius:18px;padding:8px 26px}
+.tabla div{display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid #e6ecf5;font-size:18px}
+.tabla div:first-child{border-top:0}.tabla b{color:var(--azul);font-size:20px}
+.tabla .th{font-size:13px;font-weight:700;color:#5a6b86;text-transform:uppercase;letter-spacing:.5px}
+.tira{display:grid;grid-template-columns:repeat(6,1fr);background:#fff;color:#16243d;border-radius:18px;overflow:hidden}
+.tira div{padding:22px 8px;text-align:center;border-left:1px solid #e6ecf5}.tira div:first-child{border-left:0}
+.tira small{display:block;color:#5a6b86;font-weight:600;font-size:14px}.tira b{font-size:24px;color:var(--azul)}
+@media(max-width:860px){.tira{grid-template-columns:1fr 1fr 1fr}.tira div{border-top:1px solid #e6ecf5;padding:16px 4px}.tira b{font-size:18px}}
+.tel{font-weight:700;color:#fff;margin-left:auto;margin-right:18px}@media(max-width:860px){.tel{display:none}}
 </style></head><body>
 <header><div class="w">
  <a class="logo" href="#"><img src="escudo.png" alt="">ProsNet</a>
  <nav><a href="#todo">Qué hace</a><a href="#planes">Planes</a><a href="#pasos">Cómo empezar</a><a href="#contacto">Contacto</a></nav>
+ <a class="tel" href="https://wa.me/573207354856">📞 320 735 4856</a>
  <a class="btn" href="https://app.prosnet.co">Ingresar</a>
 </div></header>
 
@@ -122,15 +132,15 @@ h2{font-size:30px}.sub{font-size:16px;margin:8px auto 24px}
 
 
 <section id="planes" class="alt"><div class="w">
- <h2>Planes por tamaño de empresa</h2>
- <p class="sub">🎁 El primer mes es gratis.</p>
- <div class="planes">
-  <div class="plan"><small>1 a 5 empleados</small><div class="pr">$29.000<span>/mes</span></div></div>
-  <div class="plan"><small>6 a 10 empleados</small><div class="pr">$45.000<span>/mes</span></div></div>
-  <div class="plan"><small>11 a 20 empleados</small><div class="pr">$69.000<span>/mes</span></div></div>
-  <div class="plan d"><small>21 a 50 empleados</small><div class="pr">$99.000<span>/mes</span></div></div>
-  <div class="plan"><small>51 a 100 empleados</small><div class="pr">$149.000<span>/mes</span></div></div>
-  <div class="plan"><small>Más de 100 empleados</small><div class="pr" style="font-size:28px;padding:8px 0">Cotizar</div></div>
+ <h2>Planes</h2>
+ <p class="sub">Precio por mes según los empleados de tu empresa. 🎁 El primer mes es gratis.</p>
+ <div class="tira">
+  <div><small>1 a 5</small><b>$29.000</b></div>
+  <div><small>6 a 10</small><b>$45.000</b></div>
+  <div><small>11 a 20</small><b>$69.000</b></div>
+  <div><small>21 a 50</small><b>$99.000</b></div>
+  <div><small>51 a 100</small><b>$149.000</b></div>
+  <div><small>Más de 100</small><b>Cotizar</b></div>
  </div>
 </div></section>
 
@@ -148,7 +158,8 @@ h2{font-size:30px}.sub{font-size:16px;margin:8px auto 24px}
 <div class="fin" id="contacto"><div class="w">
  <h2>¿Listo para ordenar tu personal?</h2>
  <p class="sub" style="margin-bottom:0">Escríbenos y empieza tu primer mes gratis.</p>
- <a class="btn" href="https://wa.me/573116133523">💬 Escribir por WhatsApp</a>
+ <a class="btn" href="https://wa.me/573207354856">💬 Escribir por WhatsApp</a>
+ <p style="margin-top:16px;font-size:20px;font-weight:700">o llámanos al <a href="tel:+573207354856">320 735 4856</a></p>
 </div></div>
 
 <footer><div class="w">
@@ -156,5 +167,5 @@ h2{font-size:30px}.sub{font-size:16px;margin:8px auto 24px}
  <div class="l"><a href="/terminos/">Términos</a><a href="/privacidad/">Privacidad</a><a href="mailto:soporte@prosnet.co">Soporte</a></div>
  <div class="leg">© ProsNet · ProsNet no es operador de PILA; los cálculos son estimaciones que se confirman con tu contador.</div>
 </div></footer>
-<a class="wa" href="https://wa.me/573116133523">💬</a>
+<a class="wa" href="https://wa.me/573207354856">💬</a>
 </body></html>
