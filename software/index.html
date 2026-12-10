@@ -100,10 +100,31 @@ h2{font-size:30px}.sub{font-size:16px;margin:8px auto 24px}
 .tira small{display:block;color:#5a6b86;font-weight:600;font-size:14px}.tira b{font-size:24px;color:var(--azul)}
 @media(max-width:860px){.tira{grid-template-columns:1fr 1fr 1fr}.tira div{border-top:1px solid #e6ecf5;padding:16px 4px}.tira b{font-size:18px}}
 .tel{font-weight:700;color:#fff;margin-left:auto;margin-right:18px}@media(max-width:860px){.tel{display:none}}
+
+button.btn{border:0;font:inherit;font-weight:700;cursor:pointer}
+.fin .btn{margin:22px 6px 0}
+.fin .btn[data-form]{background:var(--naranja)}
+#modal{display:none;position:fixed;inset:0;background:rgba(5,18,45,.94);z-index:50;overflow:auto;padding:20px}
+#modal.on{display:block}
+.caja{background:#fff;color:#16243d;max-width:520px;margin:0 auto;border-radius:18px;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.caja h3{font-size:24px;color:var(--azul);margin-bottom:4px}
+.caja p.s{color:#5a6b86;font-size:15px;margin-bottom:16px}
+.caja label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+.caja input,.caja select,.caja textarea{width:100%;padding:11px 12px;border:1.5px solid #c9d5e8;border-radius:10px;font:inherit;background:#fff;color:#16243d}
+.caja textarea{min-height:80px;resize:vertical}
+.caja .ck{display:flex;gap:10px;align-items:flex-start;font-size:13px;font-weight:400;color:#456;margin-top:14px}
+.caja .ck input{width:auto;margin-top:3px}
+.caja .ck a{color:var(--azul);text-decoration:underline}
+.caja .acc{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.caja .acc .btn{flex:1;text-align:center;border-radius:10px}
+.caja .sec{background:#fff;color:var(--azul);border:2px solid #c9d5e8}
+.msg{margin-top:12px;font-size:14px;font-weight:600}.msg.e{color:#a31d1d}.msg.o{color:#0b6b3a}
+.conf{background:#fff0d9;border-radius:10px;padding:12px;margin-top:14px;font-size:14px;display:none}
+.trampa{position:absolute;left:-9999px;height:0;overflow:hidden}
 </style></head><body>
 <header><div class="w">
  <a class="logo" href="#"><img src="escudo.png" alt="">ProsNet</a>
- <nav><a href="#todo">Qué hace</a><a href="#planes">Planes</a><a href="#pasos">Cómo empezar</a><a href="#contacto">Contacto</a></nav>
+ <nav><a href="#todo">Qué hace</a><a href="#planes">Planes</a><a href="#pasos">Cómo empezar</a><a href="#contacto" data-form="contacto">Contacto</a></nav>
  <a class="tel" href="https://wa.me/573207354856">📞 320 735 4856</a>
  <a class="btn" href="https://app.prosnet.co">Ingresar</a>
 </div></header>
@@ -113,7 +134,7 @@ h2{font-size:30px}.sub{font-size:16px;margin:8px auto 24px}
   <span class="tag">🛡 A la vanguardia de la tecnología</span>
   <h1>Todo el personal de tu empresa, <em>en un solo lugar</em></h1>
   <p>Soluciones tecnológicas para que su empresa sea más fácil de llevar.</p>
-  <div class="btns"><a class="btn" href="#contacto">Probar el primer mes gratis</a><a class="btn o" href="#planes">Ver planes</a></div>
+  <div class="btns"><button class="btn" type="button" data-form="gratis">Probar el primer mes gratis</button><a class="btn o" href="#planes">Ver planes</a></div>
   <div class="nota">Sin compromiso. Datos de cada empresa separados y protegidos.</div>
  </div>
  <div class="mock">
@@ -157,8 +178,8 @@ h2{font-size:30px}.sub{font-size:16px;margin:8px auto 24px}
 
 <div class="fin" id="contacto"><div class="w">
  <h2>¿Listo para ordenar tu personal?</h2>
- <p class="sub" style="margin-bottom:0">Escríbenos y empieza tu primer mes gratis.</p>
- <a class="btn" href="https://wa.me/573207354856">💬 Escribir por WhatsApp</a>
+ <p class="sub" style="margin-bottom:0">Déjanos tus datos y te contactamos. Tu primer mes es gratis.</p>
+ <button class="btn" type="button" data-form="contacto">Contáctanos</button> <a class="btn" href="https://wa.me/573207354856">💬 Escribir por WhatsApp</a>
  <p style="margin-top:16px;font-size:20px;font-weight:700">o llámanos al <a href="tel:+573207354856">320 735 4856</a></p>
 </div></div>
 
@@ -167,5 +188,49 @@ h2{font-size:30px}.sub{font-size:16px;margin:8px auto 24px}
  <div class="l"><a href="/terminos/">Términos</a><a href="/privacidad/">Privacidad</a><a href="mailto:soporte@prosnet.co">Soporte</a></div>
  <div class="leg">© ProsNet · ProsNet no es operador de PILA; los cálculos son estimaciones que se confirman con tu contador.</div>
 </div></footer>
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="caja">
+ <form id="f" novalidate>
+  <h3 id="mt">Contáctanos</h3><p class="s">Déjanos tus datos y te llamamos. Solo toma un minuto.</p>
+  <label for="n">Nombre *</label><input id="n" name="n" maxlength="120" autocomplete="name">
+  <label for="e">Empresa</label><input id="e" name="e" maxlength="160" autocomplete="organization">
+  <label for="t">Teléfono o WhatsApp *</label><input id="t" name="t" type="tel" maxlength="20" autocomplete="tel">
+  <label for="c">Correo</label><input id="c" name="c" type="email" maxlength="160" autocomplete="email">
+  <label for="k">Número de empleados</label>
+  <select id="k" name="k"><option value="">Elige una opción</option><option>1 a 5</option><option>6 a 10</option><option>11 a 20</option><option>21 a 50</option><option>51 a 100</option><option>Más de 100</option></select>
+  <label for="m">Mensaje</label><textarea id="m" name="m" maxlength="1000"></textarea>
+  <div class="trampa" aria-hidden="true"><input id="x" name="x" tabindex="-1" autocomplete="off"></div>
+  <label class="ck"><input type="checkbox" id="a"><span>Autorizo a ProsNet a guardar y usar estos datos para contactarme, según la <a href="/privacidad/" target="_blank" rel="noopener">política de privacidad</a> (Ley 1581 de 2012). *</span></label>
+  <div id="msg" class="msg"></div>
+  <div class="conf" id="conf">¿Abandonar y borrar lo escrito?
+   <div class="acc"><button type="button" class="btn" id="si">Abandonar y borrar</button><button type="button" class="btn sec" id="no">Seguir escribiendo</button></div></div>
+  <div class="acc" id="botones"><button type="button" class="btn sec" id="cerrar">Cerrar</button><button type="submit" class="btn" id="enviar">Enviar</button></div>
+ </form></div></div>
+<script>
+(function(){
+var URL='https://inanlmheopyxookejcir.supabase.co/rest/v1/rpc/registrar_contacto',KEY='sb_publishable_Pd1mSbUsdpn7RXArTYiJzQ_CbGeS3Ku';
+var M=document.getElementById('modal'),F=document.getElementById('f'),msg=document.getElementById('msg'),conf=document.getElementById('conf');
+function $(i){return document.getElementById(i)}
+function sucio(){return ['n','e','t','c','k','m'].some(function(i){return $(i).value.trim()!==''})}
+function abrir(tipo){F.reset();msg.textContent='';msg.className='msg';conf.style.display='none';$('botones').style.display='flex';$('enviar').disabled=false;
+ $('mt').textContent=tipo==='gratis'?'Pide tu primer mes gratis':'Contáctanos';M.classList.add('on');document.body.style.overflow='hidden';M.scrollTop=0;setTimeout(function(){$('n').focus()},50)}
+function cerrar(){M.classList.remove('on');document.body.style.overflow=''}
+document.querySelectorAll('[data-form]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();abrir(b.getAttribute('data-form'))})});
+$('cerrar').onclick=function(){if(sucio()){conf.style.display='block';$('botones').style.display='none'}else cerrar()};
+$('si').onclick=cerrar;$('no').onclick=function(){conf.style.display='none';$('botones').style.display='flex'};
+/* no se cierra con clic afuera ni con Esc */
+F.addEventListener('submit',function(ev){ev.preventDefault();msg.className='msg e';
+ var tel=$('t').value.replace(/[^0-9+]/g,'');
+ if($('n').value.trim().length<2){msg.textContent='Escribe tu nombre.';return}
+ if(tel.length<7){msg.textContent='Revisa el teléfono.';return}
+ if($('c').value&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('c').value)){msg.textContent='Revisa el correo.';return}
+ if(!$('a').checked){msg.textContent='Debes autorizar el uso de tus datos.';return}
+ $('enviar').disabled=true;msg.className='msg';msg.textContent='Enviando…';
+ fetch(URL,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({
+  p_nombre:$('n').value,p_empresa:$('e').value,p_telefono:tel,p_correo:$('c').value,p_num_empleados:$('k').value,p_mensaje:$('m').value,p_acepta:true,p_trampa:$('x').value})})
+ .then(function(r){if(!r.ok)throw 0;msg.className='msg o';msg.innerHTML='✅ ¡Listo! Recibimos tus datos y te contactaremos pronto.';$('botones').innerHTML='<button type="button" class="btn" id="ok">Cerrar</button>';$('ok').onclick=cerrar})
+ .catch(function(){$('enviar').disabled=false;msg.className='msg e';msg.innerHTML='No pudimos guardar tus datos. Escríbenos por <a href="https://wa.me/573207354856" style="text-decoration:underline">WhatsApp 320 735 4856</a>.'});
+});
+})();
+</script>
 <a class="wa" href="https://wa.me/573207354856">💬</a>
 </body></html>
