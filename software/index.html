@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="ProsNet: soluciones tecnológicas para que tu empresa sea más fácil de llevar. Primer mes gratis."><link rel="icon" href="escudo.png">
-<title>ProsNet · Cotiza el software para tu empresa</title>
+<title>ProsNet · Cotice aquí</title>
 <style>
 :root{--azul:#0b2a5b;--azul2:#123a7a;--azul3:#1a4a94;--naranja:#f47b20;--txt:#dbe6f7}
 *{box-sizing:border-box;margin:0}
@@ -111,6 +111,15 @@ footer{font-size:12px;padding:10px 0}
 @media(max-width:860px){.tira div{border-top:1px solid rgba(255,255,255,.12)}.tira div:nth-child(-n+3){border-top:0}.tira div:nth-child(4){border-left:0}}
 @media(max-width:480px){.logo{font-size:0}.sw a{padding:6px 11px;font-size:12.5px}.acc2 .btn{padding:7px 14px}}
 .caja .mods{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}.caja .mods label{display:flex;gap:8px;align-items:center;font-weight:400;font-size:14px;margin:0}.caja .mods input{width:auto}
+.cotice{margin:6px auto 0;max-width:560px;padding:18px 20px 20px;border:2px solid var(--naranja);border-radius:16px;background:rgba(244,123,32,.08);box-shadow:0 0 0 6px rgba(244,123,32,.10)}
+.cotice h2{font-size:26px;margin-bottom:12px;color:#fff}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.op{display:flex;flex-direction:column;gap:6px;align-items:center}
+.op .btn{width:100%;font-size:17px;padding:14px 10px}.op span{font-size:12.5px;color:#cfe0f7}
+.btn.alt{background:#fff;color:var(--azul);border-color:#fff}
+.sw-p{display:none}.caja.per .sw-p{display:block}.caja.per .sw-e{display:none}
+@media(max-width:480px){.ops{grid-template-columns:1fr}.cotice h2{font-size:22px}}
+.tag{display:none}.hero p{margin:10px auto 14px}main{gap:clamp(14px,2.6vh,28px);padding:clamp(12px,2.4vh,28px) 0}.cotice{padding:14px 18px 16px}.cotice h2{font-size:22px;margin-bottom:10px}.op .btn{padding:12px 10px}.conf3 div{padding:0 12px}
 </style></head><body>
 <header><div class="w">
  <a class="logo" href="#"><img src="escudo.png" alt="">ProsNet</a>
@@ -122,11 +131,13 @@ footer{font-size:12px;padding:10px 0}
    <span class="tag">A la vanguardia de la tecnología</span>
    <h1>Todo el personal de tu empresa, <em>en un solo lugar</em></h1>
    <p>Soluciones tecnológicas para que su empresa sea más fácil de llevar.</p>
-   <div class="btns"><button class="btn grande" type="button" data-form="gratis">Solicitar cotización</button></div>
+   <div class="cotice"><h2>Cotice aquí</h2><div class="ops">
+    <div class="op"><button class="btn grande" type="button" data-form="empresa">Empresa</button><span>Software ProsNet para tu empresa</span></div>
+    <div class="op"><button class="btn grande alt" type="button" data-form="persona">Persona</button><span>Seguridad social para independientes</span></div></div></div>
   </div>
  </div>
  <div>
-  <div class="ptit"><h2>Planes por mes, según tus empleados</h2><span>El primer mes es gratis · cotiza sin compromiso</span></div>
+  <div class="ptit"><h2>Planes para empresas, por mes</h2><span>El primer mes es gratis · cotiza sin compromiso</span></div>
   <div class="tira">
    <div><small>1 a 5</small><b>$29.000</b></div><div><small>6 a 10</small><b>$45.000</b></div><div><small>11 a 20</small><b>$69.000</b></div>
    <div><small>21 a 50</small><b>$99.000</b></div><div><small>51 a 100</small><b>$149.000</b></div><div><small>Más de 100</small><b>Cotizar</b></div>
@@ -142,15 +153,23 @@ footer{font-size:12px;padding:10px 0}
  <div class="l"><a href="/terminos/">Términos</a><a href="/privacidad/">Privacidad</a><a href="mailto:soporte@prosnet.co">Soporte</a></div></div></footer>
 <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="caja">
  <form id="f" novalidate>
-  <h3 id="mt">Solicitar cotización</h3><p class="s">Déjanos tus datos y te enviamos tu cotización. Solo toma un minuto.</p>
+  <h3 id="mt">Solicitar cotización</h3><p class="s" id="ms">Déjanos tus datos y te enviamos tu cotización. Solo toma un minuto.</p>
   <label for="n">Nombre *</label><input id="n" name="n" maxlength="120" autocomplete="name">
-  <label for="e">Empresa</label><input id="e" name="e" maxlength="160" autocomplete="organization">
+  <div class="sw-e"><label for="e">Empresa</label><input id="e" name="e" maxlength="160" autocomplete="organization"></div>
   <label for="t">Teléfono o WhatsApp *</label><input id="t" name="t" type="tel" maxlength="20" autocomplete="tel">
   <label for="c">Correo</label><input id="c" name="c" type="email" maxlength="160" autocomplete="email">
+  <div class="sw-e">
   <label for="k">Número de empleados</label>
   <select id="k" name="k"><option value="">Elige una opción</option><option>1 a 5</option><option>6 a 10</option><option>11 a 20</option><option>21 a 50</option><option>51 a 100</option><option>Más de 100</option></select>
   <label>¿Qué te interesa?</label>
   <div class="mods"><label><input type="checkbox" name="mod" value="Personal"> Personal</label><label><input type="checkbox" name="mod" value="Afiliaciones"> Afiliaciones</label><label><input type="checkbox" name="mod" value="Planillas"> Planillas</label><label><input type="checkbox" name="mod" value="Incapacidades"> Incapacidades</label><label><input type="checkbox" name="mod" value="Vacaciones"> Vacaciones</label><label><input type="checkbox" name="mod" value="Liquidación"> Liquidación</label><label><input type="checkbox" name="mod" value="Contabilidad"> Contabilidad</label></div>
+  </div>
+  <div class="sw-p">
+   <label for="g">Ingreso mensual aproximado</label><input id="g" name="g" inputmode="numeric" maxlength="14" placeholder="Ej.: 1.800.000">
+   <label for="ci">Ciudad</label><input id="ci" name="ci" maxlength="60" autocomplete="address-level2">
+   <label>¿Qué necesitas?</label>
+   <div class="mods"><label><input type="checkbox" name="ss" value="EPS (salud)"> EPS (salud)</label><label><input type="checkbox" name="ss" value="Pensión"> Pensión</label><label><input type="checkbox" name="ss" value="ARL"> ARL</label><label><input type="checkbox" name="ss" value="Caja de compensación"> Caja de compensación</label></div>
+  </div>
   <label for="m">Mensaje</label><textarea id="m" name="m" maxlength="1000"></textarea>
   <div class="trampa" aria-hidden="true"><input id="x" name="x" tabindex="-1" autocomplete="off"></div>
   <label class="ck"><input type="checkbox" id="a"><span>Autorizo a ProsNet a guardar y usar estos datos para contactarme, según la <a href="/privacidad/" target="_blank" rel="noopener">política de privacidad</a> (Ley 1581 de 2012). *</span></label>
@@ -164,9 +183,10 @@ footer{font-size:12px;padding:10px 0}
 var URL='https://inanlmheopyxookejcir.supabase.co/rest/v1/rpc/registrar_contacto',KEY='sb_publishable_Pd1mSbUsdpn7RXArTYiJzQ_CbGeS3Ku';
 var M=document.getElementById('modal'),F=document.getElementById('f'),msg=document.getElementById('msg'),conf=document.getElementById('conf');
 function $(i){return document.getElementById(i)}
-function sucio(){return ['n','e','t','c','k','m'].some(function(i){return $(i).value.trim()!==''})||!!document.querySelector('#f input[name=mod]:checked')}
+var MODO='empresa';
+function sucio(){return ['n','e','t','c','k','m','g','ci'].some(function(i){return $(i).value.trim()!==''})||!!document.querySelector('#f input[name=mod]:checked,#f input[name=ss]:checked')}
 function abrir(tipo){F.reset();msg.textContent='';msg.className='msg';conf.style.display='none';$('botones').style.display='flex';$('enviar').disabled=false;
- $('mt').textContent=tipo==='gratis'?'Solicitar cotización':'Contáctanos';M.classList.add('on');document.body.style.overflow='hidden';M.scrollTop=0;setTimeout(function(){$('n').focus()},50)}
+ MODO=tipo==='persona'?'persona':'empresa';document.querySelector('.caja').classList.toggle('per',MODO==='persona');$('mt').textContent=MODO==='persona'?'Cotización para independientes':'Cotización para empresas';M.classList.add('on');document.body.style.overflow='hidden';M.scrollTop=0;setTimeout(function(){$('n').focus()},50)}
 function cerrar(){M.classList.remove('on');document.body.style.overflow=''}
 document.querySelectorAll('[data-form]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();abrir(b.getAttribute('data-form'))})});
 $('cerrar').onclick=function(){if(sucio()){conf.style.display='block';$('botones').style.display='none'}else cerrar()};
@@ -180,7 +200,10 @@ F.addEventListener('submit',function(ev){ev.preventDefault();msg.className='msg 
  if(!$('a').checked){msg.textContent='Debes autorizar el uso de tus datos.';return}
  $('enviar').disabled=true;msg.className='msg';msg.textContent='Enviando…';
  fetch(URL,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({
-  p_nombre:$('n').value,p_empresa:$('e').value,p_telefono:tel,p_correo:$('c').value,p_num_empleados:$('k').value,p_mensaje:(function(){var a=[].slice.call(document.querySelectorAll('#f input[name=mod]:checked')).map(function(x){return x.value});return (a.length?'Módulos de interés: '+a.join(', ')+'. ':'')+$('m').value})(),p_acepta:true,p_trampa:$('x').value})})
+  p_nombre:$('n').value,p_empresa:MODO==='persona'?'':$('e').value,p_telefono:tel,p_correo:$('c').value,p_num_empleados:MODO==='persona'?'':$('k').value,p_mensaje:(function(){var q=function(n){return [].slice.call(document.querySelectorAll('#f input[name='+n+']:checked')).map(function(x){return x.value})},t;
+  if(MODO==='persona'){var s=q('ss');t='Tipo: Persona (independiente). '+(s.length?'Necesita: '+s.join(', ')+'. ':'')+($('g').value.trim()?'Ingreso mensual: $'+$('g').value.trim()+'. ':'')+($('ci').value.trim()?'Ciudad: '+$('ci').value.trim()+'. ':'')}
+  else{var a=q('mod');t='Tipo: Empresa. '+(a.length?'Módulos de interés: '+a.join(', ')+'. ':'')}
+  return t+$('m').value})(),p_acepta:true,p_trampa:$('x').value})})
  .then(function(r){if(!r.ok)throw 0;msg.className='msg o';msg.innerHTML='✅ ¡Listo! Recibimos tu solicitud y te enviaremos tu cotización pronto.';$('botones').innerHTML='<button type="button" class="btn" id="ok">Cerrar</button>';$('ok').onclick=cerrar})
  .catch(function(){$('enviar').disabled=false;msg.className='msg e';msg.innerHTML='No pudimos guardar tus datos. Escríbenos por <a href="https://wa.me/573207354856" style="text-decoration:underline">WhatsApp</a>.'});
 });
