@@ -3,104 +3,56 @@
 <meta name="description" content="ProsNet: soluciones tecnológicas para que tu empresa sea más fácil de llevar. Primer mes gratis."><link rel="icon" href="escudo.png">
 <title>ProsNet · Todo el personal de tu empresa en un solo lugar</title>
 <style>
-:root{--azul:#0b2a5b;--azul2:#123a7a;--azul3:#1a4a94;--naranja:#f47b20;--claro:#eaf1fb;--txt:#dbe6f7;--verde:#0E6B43}
+:root{--azul:#0b2a5b;--azul2:#123a7a;--azul3:#1a4a94;--naranja:#f47b20;--txt:#dbe6f7}
 *{box-sizing:border-box;margin:0}
-body{font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--azul);color:#fff;line-height:1.5}
+html,body{height:100%}
+body{font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--azul);color:#fff;line-height:1.45;display:flex;flex-direction:column;min-height:100vh}
 a{color:inherit;text-decoration:none}
-.w{max-width:1160px;margin:0 auto;padding:0 24px}
-header{position:sticky;top:0;background:rgba(11,42,91,.96);border-bottom:1px solid rgba(255,255,255,.08);z-index:5}
-header .w{display:flex;align-items:center;justify-content:space-between;height:72px}
+.w{max-width:1160px;margin:0 auto;padding:0 24px;width:100%}
+header{border-bottom:1px solid rgba(255,255,255,.08)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
-.logo img{width:40px;height:40px}
-nav{display:flex;gap:6px;margin-left:28px;margin-right:auto}
-nav a{padding:8px 16px;border-radius:8px;font-weight:600;color:var(--txt)}
-nav a:hover{background:var(--azul2);color:#fff}
-.btn{display:inline-block;background:var(--naranja);color:#fff;font-weight:700;padding:12px 26px;border-radius:10px}
-.btn.o{background:transparent;border:2px solid rgba(255,255,255,.4)}
-.hero{padding:72px 0 64px}
-.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.tag{display:inline-block;border:1px solid var(--azul3);background:var(--azul2);color:#9cc2ff;padding:6px 16px;border-radius:99px;font-size:14px;font-weight:600;margin-bottom:20px}
-h1{font-size:54px;line-height:1.08;font-weight:800;letter-spacing:-1px}
+.logo img{width:38px;height:38px}
+.btn{display:inline-block;background:var(--naranja);color:#fff;font-weight:700;padding:12px 24px;border-radius:10px;border:2px solid transparent;font-size:16px}
+.btn.o{background:transparent;border-color:rgba(255,255,255,.4)}
+.btn.wa2{background:#25d366}
+.acc2{display:flex;gap:10px}
+.acc2 .btn{padding:9px 18px}
+.acc2 .btn.c{background:#fff;color:var(--azul)}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2.6vh,28px);padding:clamp(14px,3vh,34px) 0}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.tag{display:inline-block;border:1px solid var(--azul3);background:var(--azul2);color:#9cc2ff;padding:5px 14px;border-radius:99px;font-size:13px;font-weight:600;margin-bottom:12px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.08;font-weight:800;letter-spacing:-1px}
 h1 em{font-style:normal;color:var(--naranja)}
-.hero p{font-size:20px;color:var(--txt);margin:22px 0 30px;max-width:540px}
-.hero .btns{display:flex;gap:14px;flex-wrap:wrap}
-.nota{font-size:14px;color:#9fb6d9;margin-top:16px}
-.mock{background:#fff;color:#16243d;border-radius:18px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-.mock h4{font-size:15px;margin-bottom:12px;color:var(--azul)}
-.mock .r{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid #e6ecf5;font-size:14px}
-.pill{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.hero p{font-size:18px;color:var(--txt);margin:14px 0 20px;max-width:520px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.mock{background:#fff;color:#16243d;border-radius:16px;padding:16px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.mock h4{font-size:14px;margin-bottom:10px;color:var(--azul)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+.kpis div{background:#eaf1fb;border-radius:10px;padding:8px;text-align:center;font-size:11px;color:#456}
+.kpis b{display:block;font-size:20px;color:var(--azul)}
+.r{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid #e6ecf5;font-size:13px}
+.pill{font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px}
 .p1{background:#fff0d9;color:#9a5a00}.p2{background:#fde0e0;color:#a31d1d}.p3{background:#dff5e8;color:#0b6b3a}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
-.kpis div{background:var(--claro);border-radius:10px;padding:10px;text-align:center;font-size:12px;color:#456}
-.kpis b{display:block;font-size:22px;color:var(--azul)}
-section{padding:64px 0}
-.alt{background:#092350}
-h2{font-size:38px;text-align:center;font-weight:800;letter-spacing:-.5px}
-.sub{text-align:center;color:var(--txt);font-size:18px;margin:12px auto 40px;max-width:640px}
-.dos{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.panel{background:var(--azul2);border:1px solid var(--azul3);border-radius:18px;padding:32px}
-.panel h3{font-size:22px;margin-bottom:18px}
-.panel li{list-style:none;padding:8px 0 8px 34px;position:relative;font-size:17px;color:var(--txt)}
-.panel li:before{content:"✓";position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;background:rgba(80,200,140,.18);color:#5fe0a0;text-align:center;font-size:13px;line-height:22px}
-.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.card{background:var(--azul2);border:1px solid var(--azul3);border-radius:16px;padding:26px}
-.ic{width:46px;height:46px;border-radius:12px;background:var(--azul3);display:grid;place-items:center;font-size:22px;margin-bottom:14px}
-.card h3{font-size:19px;margin-bottom:8px}.card p{color:var(--txt);font-size:15px}
-.planes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.plan{background:#fff;color:#16243d;border-radius:18px;padding:28px;text-align:center}
-.plan small{color:#5a6b86;font-weight:600}
-.plan .pr{font-size:36px;font-weight:800;color:var(--azul);margin:6px 0}
-.plan .pr span{font-size:15px;color:#5a6b86;font-weight:600}
-.plan.d{border:3px solid var(--naranja)}
-.gratis{text-align:center;margin-top:26px;font-size:18px}
-.gratis b{color:var(--naranja)}
-.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.paso{text-align:center;padding:10px}
-.n{width:60px;height:60px;border-radius:50%;background:var(--naranja);font-size:28px;font-weight:800;display:grid;place-items:center;margin:0 auto 16px}
-.paso h3{font-size:21px;margin-bottom:8px}.paso p{color:var(--txt)}
-.ent{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.ent div{background:var(--azul2);border-radius:14px;padding:20px}
-.ent h4{color:#9cc2ff;font-size:14px;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
-.ent span{display:block;color:var(--txt);padding:2px 0}
-.fin{background:linear-gradient(135deg,var(--azul2),var(--azul3));text-align:center;padding:72px 0}
-.fin h2{margin-bottom:12px}.fin .btn{background:#25d366;margin-top:22px;font-size:18px}
-footer{background:#071b3e;padding:36px 0;font-size:15px;color:#9fb6d9}
-footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
-footer .l{display:flex;gap:22px;flex-wrap:wrap}footer .l a:hover{color:#fff}
-.leg{width:100%;font-size:13px;margin-top:6px}
-.wa{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-size:30px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.ptit{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;flex-wrap:wrap;gap:4px}
+.ptit h2{font-size:22px}.ptit span{color:var(--txt);font-size:15px}
+.tira{display:grid;grid-template-columns:repeat(6,1fr);background:#fff;color:#16243d;border-radius:14px;overflow:hidden}
+.tira div{padding:12px 6px;text-align:center;border-left:1px solid #e6ecf5}.tira div:first-child{border-left:0}
+.tira small{display:block;color:#5a6b86;font-weight:600;font-size:13px}.tira b{font-size:21px;color:var(--azul)}
+.conf3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.conf3 div{background:var(--azul2);border:1px solid var(--azul3);border-radius:12px;padding:12px 16px;font-size:14px;color:var(--txt)}
+.conf3 b{display:block;color:#fff;font-size:15px}
+footer{background:#071b3e;padding:12px 0;font-size:13px;color:#9fb6d9}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer .l{display:flex;gap:18px}footer a:hover{color:#fff}
+.wa{position:fixed;right:18px;bottom:60px;width:54px;height:54px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-size:26px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 @media(max-width:860px){
- nav{display:none}h1{font-size:36px}h2{font-size:28px}
- .hero{padding:40px 0}.hero .w,.dos,.pasos{grid-template-columns:1fr}
- .cards3{grid-template-columns:1fr 1fr}.planes{grid-template-columns:1fr}
- .hero p{font-size:17px}section{padding:44px 0}header .w{height:64px}.btn{padding:11px 20px}
+ .hero{grid-template-columns:1fr;gap:18px}.mock{display:none}
+ .tira{grid-template-columns:repeat(3,1fr)}.tira div{border-top:1px solid #e6ecf5}.tira b{font-size:17px}
+ .conf3{grid-template-columns:1fr}.hero p{font-size:16px}
  footer .w{flex-direction:column}
 }
-@media(max-width:480px){.cards3{grid-template-columns:1fr}}
-
-.chips{background:#092350;padding:18px 0}
-.chips .w{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.chips span{background:var(--azul2);border:1px solid var(--azul3);padding:8px 18px;border-radius:99px;font-weight:600;font-size:15px}
-.hero{padding:44px 0 48px}
-section{padding:40px 0}
-h2{font-size:30px}.sub{font-size:16px;margin:8px auto 24px}
-.planes{grid-template-columns:repeat(6,1fr);gap:12px}
-.plan{padding:18px 10px}.plan .pr{font-size:24px}.plan small{font-size:13px}
-.n{width:44px;height:44px;font-size:20px;margin-bottom:10px}.paso h3{font-size:18px}
-.pasos{gap:12px}
-.fin{padding:44px 0}
-@media(max-width:860px){.planes{grid-template-columns:1fr 1fr}.hero{padding:28px 0}}
-.tabla{max-width:520px;margin:0 auto;background:#fff;color:#16243d;border-radius:18px;padding:8px 26px}
-.tabla div{display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid #e6ecf5;font-size:18px}
-.tabla div:first-child{border-top:0}.tabla b{color:var(--azul);font-size:20px}
-.tabla .th{font-size:13px;font-weight:700;color:#5a6b86;text-transform:uppercase;letter-spacing:.5px}
-.tira{display:grid;grid-template-columns:repeat(6,1fr);background:#fff;color:#16243d;border-radius:18px;overflow:hidden}
-.tira div{padding:22px 8px;text-align:center;border-left:1px solid #e6ecf5}.tira div:first-child{border-left:0}
-.tira small{display:block;color:#5a6b86;font-weight:600;font-size:14px}.tira b{font-size:24px;color:var(--azul)}
-@media(max-width:860px){.tira{grid-template-columns:1fr 1fr 1fr}.tira div{border-top:1px solid #e6ecf5;padding:16px 4px}.tira b{font-size:18px}}
-.tel{font-weight:700;color:#fff;margin-left:auto;margin-right:18px}@media(max-width:860px){.tel{display:none}}
-
+@media(max-width:480px){.acc2{gap:6px}.acc2 .btn{padding:8px 12px;font-size:14px}.logo{font-size:18px}.logo img{width:30px;height:30px}.wa{bottom:80px}}
 button.btn{border:0;font:inherit;font-weight:700;cursor:pointer}
 .fin .btn{margin:22px 6px 0}
 .fin .btn[data-form]{background:var(--naranja)}
@@ -121,81 +73,42 @@ button.btn{border:0;font:inherit;font-weight:700;cursor:pointer}
 .msg{margin-top:12px;font-size:14px;font-weight:600}.msg.e{color:#a31d1d}.msg.o{color:#0b6b3a}
 .conf{background:#fff0d9;border-radius:10px;padding:12px;margin-top:14px;font-size:14px;display:none}
 .trampa{position:absolute;left:-9999px;height:0;overflow:hidden}
-.conf3{background:#092350;padding:36px 0}
-.conf3 .w{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.conf3 div div{text-align:center}.conf3 span{font-size:28px;display:block}
-.conf3 b{display:block;font-size:18px;margin:6px 0 4px}.conf3 p{color:var(--txt);font-size:14px}
-@media(max-width:860px){.conf3 .w{grid-template-columns:1fr}}
 </style></head><body>
 <header><div class="w">
  <a class="logo" href="#"><img src="escudo.png" alt="">ProsNet</a>
- <nav><a href="#todo">Qué hace</a><a href="#planes">Planes</a><a href="#pasos">Cómo empezar</a><a href="#contacto" data-form="contacto">Contacto</a></nav>
- <a class="btn" href="https://app.prosnet.co">Ingresar</a>
+ <div class="acc2"><button class="btn c" type="button" data-form="contacto">Contáctanos</button><a class="btn" href="https://app.prosnet.co">Ingresar</a></div>
 </div></header>
-
-<div class="hero"><div class="w">
+<main><div class="w" style="display:flex;flex-direction:column;gap:inherit">
+ <div class="hero">
+  <div>
+   <span class="tag">🛡 A la vanguardia de la tecnología</span>
+   <h1>Todo el personal de tu empresa, <em>en un solo lugar</em></h1>
+   <p>Soluciones tecnológicas para que su empresa sea más fácil de llevar.</p>
+   <div class="btns"><button class="btn" type="button" data-form="gratis">Probar el primer mes gratis</button><a class="btn wa2" href="https://wa.me/573207354856">💬 WhatsApp</a></div>
+  </div>
+  <div class="mock">
+   <h4>Resumen del mes (ejemplo)</h4>
+   <div class="kpis"><div><b>48</b>Personas activas</div><div><b>3</b>Afiliaciones en trámite</div><div><b>2</b>Incapacidades</div></div>
+   <div class="r"><span>Ana Ejemplo · Afiliación EPS</span><span class="pill p1">vence en 2 días</span></div>
+   <div class="r"><span>Carlos Muestra · Incapacidad</span><span class="pill p2">falta documento</span></div>
+   <div class="r"><span>Pedro Prueba · Planilla</span><span class="pill p3">al día</span></div>
+  </div>
+ </div>
  <div>
-  <span class="tag">🛡 A la vanguardia de la tecnología</span>
-  <h1>Todo el personal de tu empresa, <em>en un solo lugar</em></h1>
-  <p>Soluciones tecnológicas para que su empresa sea más fácil de llevar.</p>
-  <div class="btns"><button class="btn" type="button" data-form="gratis">Probar el primer mes gratis</button><a class="btn o" href="#planes">Ver planes</a></div>
-  <div class="nota">Sin compromiso. Datos de cada empresa separados y protegidos.</div>
+  <div class="ptit"><h2>Planes</h2><span>Precio por mes según tus empleados · 🎁 El primer mes es gratis</span></div>
+  <div class="tira">
+   <div><small>1 a 5</small><b>$29.000</b></div><div><small>6 a 10</small><b>$45.000</b></div><div><small>11 a 20</small><b>$69.000</b></div>
+   <div><small>21 a 50</small><b>$99.000</b></div><div><small>51 a 100</small><b>$149.000</b></div><div><small>Más de 100</small><b>Cotizar</b></div>
+  </div>
  </div>
- <div class="mock">
-  <h4>Resumen del mes (ejemplo)</h4>
-  <div class="kpis"><div><b>48</b>Personas activas</div><div><b>3</b>Afiliaciones en trámite</div><div><b>2</b>Incapacidades</div></div>
-  <div class="r"><span>Ana Ejemplo · Afiliación EPS</span><span class="pill p1">vence en 2 días</span></div>
-  <div class="r"><span>Carlos Muestra · Incapacidad</span><span class="pill p2">falta documento</span></div>
-  <div class="r"><span>Luisa Demo · Vacaciones</span><span class="pill p3">aprobadas</span></div>
-  <div class="r"><span>Pedro Prueba · Planilla</span><span class="pill p3">al día</span></div>
+ <div class="conf3">
+  <div><b>🔒 Datos protegidos</b>Cifrados, con acceso por código y copias diarias. Ley 1581.</div>
+  <div><b>☁️ Servidores de primer nivel</b>En la nube de Amazon (AWS); cada empresa ve solo lo suyo.</div>
+  <div><b>✨ Inteligencia artificial</b>Opcional; una persona siempre confirma.</div>
  </div>
-</div></div>
-
-<div id="todo" class="chips"><div class="w">
- <span>👥 Personal</span><span>🏥 Afiliaciones</span><span>🧾 Planillas</span><span>🩺 Incapacidades</span><span>🏖 Vacaciones</span><span>🔔 Avisos</span>
-</div></div>
-
-
-<section id="planes" class="alt"><div class="w">
- <h2>Planes</h2>
- <p class="sub">Precio por mes según los empleados de tu empresa. 🎁 El primer mes es gratis.</p>
- <div class="tira">
-  <div><small>1 a 5</small><b>$29.000</b></div>
-  <div><small>6 a 10</small><b>$45.000</b></div>
-  <div><small>11 a 20</small><b>$69.000</b></div>
-  <div><small>21 a 50</small><b>$99.000</b></div>
-  <div><small>51 a 100</small><b>$149.000</b></div>
-  <div><small>Más de 100</small><b>Cotizar</b></div>
- </div>
-</div></section>
-
-<section id="pasos"><div class="w">
- <h2>Empieza en 3 pasos</h2>
- <p class="sub"></p>
- <div class="pasos">
-  <div class="paso"><div class="n">1</div><h3>Escríbenos</h3><p>Te creamos tu cuenta.</p></div>
-  <div class="paso"><div class="n">2</div><h3>Carga tu personal</h3><p>Sube tu lista de Excel.</p></div>
-  <div class="paso"><div class="n">3</div><h3>Trabaja con orden</h3><p>Recibe avisos a tiempo.</p></div>
- </div>
-</div></section>
-
-
-<div class="conf3"><div class="w">
- <div><span>🔒</span><b>Datos protegidos</b><p>Cifrados, con acceso por código y copias de seguridad diarias. Tratamos tus datos según la Ley 1581.</p></div>
- <div><span>☁️</span><b>Servidores de primer nivel</b><p>Trabajamos en la nube de Amazon (AWS), con cada empresa viendo solo lo suyo.</p></div>
- <div><span>✨</span><b>Inteligencia artificial</b><p>Opcional: lee cédulas y documentos por ti. Una persona siempre confirma.</p></div>
-</div></div>
-<div class="fin" id="contacto"><div class="w">
- <h2>¿Listo para ordenar tu personal?</h2>
- <p class="sub" style="margin-bottom:0">Déjanos tus datos y te contactamos. Tu primer mes es gratis.</p>
- <button class="btn" type="button" data-form="contacto">Contáctanos</button> <a class="btn" href="https://wa.me/573207354856">💬 Escribir por WhatsApp</a>
-</div></div>
-
-<footer><div class="w">
- <div class="logo" style="font-size:18px"><img src="escudo.png" alt="" style="width:30px;height:30px">ProsNet</div>
- <div class="l"><a href="/terminos/">Términos</a><a href="/privacidad/">Privacidad</a><a href="mailto:soporte@prosnet.co">Soporte</a></div>
- <div class="leg">© ProsNet · ProsNet no es operador de PILA; los cálculos son estimaciones que se confirman con tu contador.</div>
-</div></footer>
+</div></main>
+<footer><div class="w"><span>© ProsNet · No somos operador de PILA; los cálculos son estimaciones que se confirman con tu contador.</span>
+ <div class="l"><a href="/terminos/">Términos</a><a href="/privacidad/">Privacidad</a><a href="mailto:soporte@prosnet.co">Soporte</a></div></div></footer>
 <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="caja">
  <form id="f" novalidate>
   <h3 id="mt">Contáctanos</h3><p class="s">Déjanos tus datos y te llamamos. Solo toma un minuto.</p>
